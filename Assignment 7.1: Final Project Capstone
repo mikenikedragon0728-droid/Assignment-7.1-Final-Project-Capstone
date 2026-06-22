@@ -1,0 +1,62 @@
+CybersecurityToolkit
+│
+├── Forms
+│   ├── MainDashboard.cs
+│   ├── PasswordAnalyzerForm.cs
+│   ├── LogScannerForm.cs
+│   ├── RiskCalculatorForm.cs
+│   ├── EncryptionForm.cs
+│   └── IncidentResponseForm.cs
+│
+├── CoreLogic (Folder)
+│   ├── PasswordEntropy.cs
+│   ├── LogScanner.cs
+│   ├── RiskCalculator.cs
+│   ├── EncryptionEngine.cs
+│   └── IncidentResponseEngine.cs
+│
+└── Resources
+    ├── keywordlist.txt
+    ├── incidentTemplates.json
+    └── sampleLogs
+public class PasswordEntropy
+{
+    public double CalculateEntropy(string password);
+    public bool ContainsDictionaryWord(string password);
+    public bool ContainsSequentialPatterns(string password);
+    public bool ContainsRepeatingCharacters(string password);
+    public string GenerateRecommendations(string password);
+}
+public class LogScanner
+{
+    public List<string> SuspiciousKeywords { get; set; }
+    public List<LogResult> ScanFile(string filePath);
+}
+
+public class LogResult
+{
+    public string LineText { get; set; }
+    public int LineNumber { get; set; }
+    public string Severity { get; set; }
+}
+public class RiskCalculator
+{
+    public int CalculateRiskScore(int likelihood, int impact);
+    public string GetRiskLevel(int score);
+    public string GenerateReport(string asset, string threat, string vulnerability, int score);
+}
+public class EncryptionEngine
+{
+    public string EncryptAES(string plaintext, string key);
+    public string DecryptAES(string ciphertext, string key);
+
+    public RSAParameters GenerateRSAKeys();
+    public string EncryptRSA(string plaintext, RSAParameters publicKey);
+    public string DecryptRSA(string ciphertext, RSAParameters privateKey);
+}
+public class IncidentResponseEngine
+{
+    public List<string> LoadChecklist(string incidentType);
+    public void SaveProgress(string incidentType, List<bool> completedSteps);
+    public string ExportReport(string incidentType, List<bool> completedSteps);
+}
